@@ -5,7 +5,7 @@ While synchronizing the code of VB-Components, References, or Worksheets is fair
 |C1 | [Unused source Name](#unused-source-name)             | y | n | n | n | n | n | n | n | n | 
 |C2 | same Name                                             | - | y | y | y | y | n | n | - | - |
 |C3 | same RefersTo                                         | - | y | y | n | n | y | y | - | - |
-|C4 | same [_Focus_](#focus)                                | - | y | n | y | n | y | n | - | - |
+|C4 | same [_Scope_](#scope)                                | - | y | n | y | n | y | n | - | - |
 |A1 | Remove target Name                                    | x | x |   |   |   |   |   |   |   |
 |A2 | [Replace target by source](#replace-target-by-source) |   |   | x |   | x |   | x |   |   |
 |A3 | Replace target RefersTo by source RefersTo            |   |   |   | x |   |   |   |   |   |
@@ -18,7 +18,7 @@ C = Condition, An = Action, y/n = yes/no, - = not relevant, x = applicable actio
 ### n corresponding
 The number of corresponding Name objects may be 0, 1, or |0
 - 0: The target Name is obsolete
-- 1: There's exactly one source Name object which corresponds with the target Name object. The corresponding object may have the same Name and the same RefersTo and the same _Focus_ which means that this Name is already 'in sync'. The only one corresponding may however have just the same Name but a different RefersTo (which indicates a design change in the Worksheet) or it has the same RefersTo but a different Name which indicates a change of the Name.
+- 1: There's exactly one source Name object which corresponds with the target Name object. The corresponding object may have the same Name and the same RefersTo and the same _Scope_ which means that this Name is already 'in sync'. The only one corresponding may however have just the same Name but a different RefersTo (which indicates a design change in the Worksheet) or it has the same RefersTo but a different Name which indicates a change of the Name.
 - \>1: There are more than on Name objects which patrially match with the target Name object. Such cases cannot be avoided like one with exactly the same Name and RefersTo range but with a different focus.
 ### Unused source Name
 The Name is neither used in any of the Sync-Source-Workbook's Worksheets formulas nor in any of the Sync-Sourcce-Workbook's VB-Components code lines.
@@ -27,5 +27,5 @@ The Name is neither used in any of the Sync-Source-Workbook's Worksheets formula
 The target Name object is removed and one which exactly matches the source Name object is created.
 
 ## Other explanations
-### _Focus_
-The _Focus_ may be the Workbook or a Worksheet (TypeOf NameObject.Parent). In case the _Focus_ is a Worksheet its Name matters and may constitute the differences between a source and a target Name object. Another difference may be a Workbook _Focus_ in the Sync-Source-Workbook and a Worksheet _Focus_ in the Sync-Target-Workbook. In any case, provided there's only one corresponding Name object in the Sync-Source-Workbook synchronization will require to [replace the target by the source Name object](#replace-target-by-source).
+### _Scope_
+The _Scope_ may be the Workbook or a Worksheet (TypeOf NameObject.Parent). In case the _Scope_ is a Worksheet its Name matters and may constitute the differences between a source and a target Name object. Another difference may be a Workbook _Scope_ in the Sync-Source-Workbook and a Worksheet _Scope_ in the Sync-Target-Workbook. In any case, provided there's only one corresponding Name object in the Sync-Source-Workbook synchronization will require to [replace the target by the source Name object](#replace-target-by-source).
