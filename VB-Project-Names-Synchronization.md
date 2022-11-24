@@ -8,7 +8,7 @@ While synchronizing the code of VB-Components, References, or Worksheets is fair
 |C4 | same [_Focus_](#focus)                     | - | y | n | y | n | y | n | - | - |
 |C5 | [Unused in source](#unused-in-source)      | y | n | n | n | n | n | n | n | n | 
 |A1 | Remove target Name                         | x | x |   |   |   |   |   |   |   |
-|A2 | Replace target by source                   |   |   | x |   | x |   | x |   |   |
+|A2 | [Replace target by source](#replace-target-by-source) |   |   | x |   | x |   | x |   |   |
 |A3 | Replace target RefersTo by source RefersTo |   |   |   | x |   |   |   |   |   |
 |A4 | Replace target Name by source Name         |   |   |   |   |   | x |   |   |   |
 |A5 |                                            |   |   |   |   |   |   |   |   |   | 
@@ -24,9 +24,8 @@ The number of corresponding Name objects may be 0, 1, or |0
 ### Unused in source
 The Name is neither used in any of the Sync-Source-Workbook's Worksheets formulas nor in any of the Sync-Sourcce-Workbook's VB-Components code lines.
 ## Explanation of Actions
-| Action | Explanation |
-|--------|-------------|
-| A2 Replace target by source | The target Name object is removed and one which exactly matches the source Name object is created|
+### Replace target by source
+The target Name object is removed and one which exactly matches the source Name object is created.
 
 ## Other explanations
 ### _Focus_
