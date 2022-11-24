@@ -18,7 +18,7 @@ C = Condition, An = Action, y/n = yes/no, - = not relevant, x = applicable actio
 ### n corresponding
 The number of corresponding Name objects may be 0, 1, or |0
 - 0: The target Name is obsolete
-- 1: There's exactly one source Name object which corresponds with the target Name object
+- 1: There's exactly one source Name object which corresponds with the target Name object. The corresponding object may have the same Name and the same RefersTo and the same _Focus_ which means that this Name is already 'in sync'. The only one corresponding may however have just the same Name but a different RefersTo (which indicates a design change in the Worksheet) or it has the same RefersTo but a different Name which indicates a change of the Name.
 - \>1: There are more than on Name objects which patrially match with the target Name object. Such cases cannot be avoided like one with exactly the same Name and RefersTo range but with a different focus.
 ### Unused source Name
 The Name is neither used in any of the Sync-Source-Workbook's Worksheets formulas nor in any of the Sync-Sourcce-Workbook's VB-Components code lines.
