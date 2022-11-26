@@ -27,5 +27,14 @@ The Name is neither used in any of the Sync-Source-Workbook's Worksheets formula
 The target Name object is removed and one which exactly matches the source Name object is created.
 
 ## Other explanations
+### Unique Name I'd
+In order to identify and possibly cope with ambiguous Name specifications a _UniqueNameId_ is essential with the following syntax:<br>
+`<name> - <refers-to>[ - <scoped-sheet-name>]`<br>
+`name` is the mere name without any prefix<br>
+`refers-to` is the corresponding Name property<br>
+`scoped-sheet-name` is optional and missing when the Name's scope is Workbook.
 ### _Scope_
 The _Scope_ may be the Workbook or a Worksheet (TypeOf NameObject.Parent). In case the _Scope_ is a Worksheet its Name matters and may constitute the differences between a source and a target Name object. Another difference may be a Workbook _Scope_ in the Sync-Source-Workbook and a Worksheet _Scope_ in the Sync-Target-Workbook. In any case, provided there's only one corresponding Name object in the Sync-Source-Workbook synchronization will require to [replace the target by the source Name object](#replace-target-by-source).
+
+## Corresponding Name objects >1
+While the _Name Manager_ allows only one specification of a Name one can create ambiguous name specification which ends up in a big mess. Clever VBA code may use a common _CreateName_ service which at least Debug.Prints a warning in VBEs  _Immediate Window_. Anyway, a comprehensive common VB-Project Synchronization service will have to deal with this.
