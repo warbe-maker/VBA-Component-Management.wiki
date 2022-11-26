@@ -1,4 +1,4 @@
-While synchronizing the code of VB-Components, References, or Worksheets is fairly straight forward synchronizing Names has turned out being pretty complex and in some cases risky. The complexity should become obvious by the following decision table explaining target with source Name synchronization variants. _source_ refers to the Name object in the Sync-Source-Workbook, _target_ refers to the Name object in the Sync-Target-Workbook.
+While synchronizing the code of VB-Components, References, or Worksheets is fairly straight forward synchronizing Names has turned out being pretty complex and with some VB-Project difficult to manage or even impossible. Exploring the complexity is the aim of this wiki page. _target_ refers to a Name object in the Sync-Target-Workbook, _source_ refers to a - in the best case unambiguous corresponding Name object in the corresponding Sync-Source-Workbook.
 ## Decision table for [n corresponding](#n-corresponding) = 1
 |Condition/<br>Action|                                      | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |:-:|:------------------------------------------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
