@@ -1,16 +1,17 @@
 While synchronizing the code of VB-Components, References, or Worksheets is fairly straight forward synchronizing Names has turned out being pretty complex and with some VB-Project difficult to manage or even impossible. Exploring the complexity is the aim of this wiki page. _target_ refers to a Name object in the Sync-Target-Workbook, _source_ refers to a - in the best case unambiguous corresponding Name object in the corresponding Sync-Source-Workbook.
 ## Decision table for [n corresponding](#n-corresponding) = 1
-|Condition/<br>Action|                                      | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|:-:|:------------------------------------------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|C1 | [Unused source Name](#unused-source-name)             | y | n | n | n | n | n | n | n | n | 
-|C2 | same Name                                             | - | y | y | y | y | n | n | - | - |
-|C3 | same RefersTo                                         | - | y | y | n | n | y | y | - | - |
-|C4 | same [_Scope_](#scope)                                | - | y | n | y | n | y | n | - | - |
-|A1 | Remove target Name                                    | x | x |   |   |   |   |   |   |   |
-|A2 | [Replace target by source](#replace-target-by-source) |   |   | x |   | x |   | x |   |   |
-|A3 | Replace target RefersTo by source RefersTo            |   |   |   | x |   |   |   |   |   |
-|A4 | Replace target Name by source Name                    |   |   |   |   |   | x |   |   |   |
-|A5 |                                                       |   |   |   |   |   |   |   |   |   | 
+|Condition/<br>Action|                                      | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |10|
+|:-:|:------------------------------------------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|:-:|                                                       |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|C1 | [Unused source Name](#unused-source-name)             | y | n | n | n | n | n | n | n | n |   |
+|C2 | same Name                                             | - | y | y | y | y | n | n | - | - |   |
+|C3 | same RefersTo                                         | - | y | y | n | n | y | y | - | - |   |
+|C4 | same [_Scope_](#scope)                                | - | y | n | y | n | y | n | - | - |   |
+|A1 | Remove target Name                                    | x | x |   |   |   |   |   |   |   |   |
+|A2 | [Replace target by source](#replace-target-by-source) |   |   | x |   | x |   | x |   |   |   |
+|A3 | Replace target RefersTo by source RefersTo            |   |   |   | x |   |   |   |   |   |   |
+|A4 | Replace target Name by source Name                    |   |   |   |   |   | x |   |   |   |   |
+|A5 |                                                       |   |   |   |   |   |   |   |   |   |   | 
 
 C = Condition, An = Action, y/n = yes/no, - = not relevant, x = applicable action
 
