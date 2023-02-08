@@ -1,4 +1,5 @@
-While synchronizing the code of VB-Components, References, or Worksheets is fairly straight forward synchronizing Names has turned out being pretty complex and with some VB-Project difficult to manage or even impossible. Exploring the complexity is the aim of this wiki page. _target_ refers to a Name object in the Sync-Target-Workbook, _source_ refers to a - in the best case unambiguous corresponding Name object in the corresponding Sync-Source-Workbook.
+While synchronizing the code of VB-Components, References, or Worksheets is fairly straight forward synchronizing Names has turned out being pretty complex and explored below.
+Es
 ## Decision table for [n corresponding](#n-corresponding) = 1
 |Condition/<br>Action|                                      | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |10|
 |:-:|:------------------------------------------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -16,21 +17,36 @@ While synchronizing the code of VB-Components, References, or Worksheets is fair
 C = Condition, An = Action, y/n = yes/no, - = not relevant, x = applicable action
 
 ## Explanation of Conditions
-### n corresponding
-The number of corresponding Name objects may be 0, 1, or |0
-- 0: The target Name is obsolete
-- 1: There's exactly one source Name object which corresponds with the target Name object. The corresponding object may have the same Name and the same RefersTo and the same _Scope_ which means that this Name is already 'in sync'. The only one corresponding may however have just the same Name but a different RefersTo (which indicates a design change in the Worksheet) or it has the same RefersTo but a different Name which indicates a change of the Name.
-- \>1: There are more than on Name objects which patrially match with the target Name object. Such cases cannot be avoided like one with exactly the same Name and RefersTo range but with a different focus.
-### Unused source Name
-The Name is neither used in any of the Sync-Source-Workbook's Worksheets formulas nor in any of the Sync-Sourcce-Workbook's VB-Components code lines.
+### Corresponding Names
+The correspondence of Names distinguishes between the (enumerated) qualities:
+
+|Quality|Meaning|
+|-------|-------|
+|enAndNameRefersToScope| The 'strongest' correspondence indicating that all properties ought to be identical|
+|enName | |
+|enRefersTo | |
+
+The correspondence result is expressed as a string
+
+|Result            | Meaning                                                  |
+|------------------|----------------------------------------------------------|
+|<none>source-1:target-0</nobr> | 1 source name corresponds with no target name = new!     |
+|source-1:target-1 | 1 source name corresponds with 1 target name             |
+|source-1:target-n | 1 source name corresponds with n target names: multiple names had been replaced by one name           |
+|source-0:target-1 | 1 target name corresponds with no source name = obsolete |
+|source-0:target-n | n target names corresponds with no source name: duplicate names have become obligatory.        |
+|source-n:target-n | multiple source names correspond with multiple target names: a case where a complete replacement of all target names with the source names is the preferred solution. |
+
 ## Explanation of Actions
 ### Replace target by source
 The target Name object is removed and one which exactly matches the source Name object is created.
 
 ## Other
 ### Unique Name I'd
-In order to identify and possibly cope with ambiguous Name specifications a _UniqueNameId_ is essential with the following syntax:<br>
-`<name> - <refers-to>[ - <scoped-sheet-name>]`<br>
+In order to identify and possibly cope with ambiguous Name specifications a _SyncId_ with the following syntax is used:<br>
+`<name> - <refers-to> scope: Worksheet <name>`<br>
+or<br>
+`<name> - <refers-to> scope: Workbook <name>`<br>
 `name` is the mere name without any prefix<br>
 `refers-to` is the corresponding Name property<br>
 `scoped-sheet-name` is optional and missing when the Name's scope is Workbook.
