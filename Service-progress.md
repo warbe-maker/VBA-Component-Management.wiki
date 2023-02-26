@@ -9,5 +9,5 @@
 |`<process-step>` |The running services' step, e.g. Collecting, Exporting, Updating, ... |
 |`<n>` | number of processed/identified items, e.g. number of exported, number of collected, ...|
 |`<m>` | number of the total number of items, e.g. the total number of components of the serviced Workbook's VBProject|
-|`<o1>, <o2>, ...` |Array of the names of processed items |
+|`<o1>, <o2>,` |Collection of the names of processed items, e.g the exported component |
 | `<dots>`| Decreasing number of dots starting with the total number of items, decreased by one with each display.|
