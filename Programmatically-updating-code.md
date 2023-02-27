@@ -1,6 +1,6 @@
 ## Approaches 
 - Delete and re-import: Requires the source Export-File
-- Direct code replace: Requires either the source VBComponent or the source Export-File from where the code lines are extracted
+- Direct code replace: The only choice for Data-Modules, requires either the source VBComponent or the source Export-File from where the code lines are extracted
 ## Applicability
 The Applicability of the approaches depend on the following conditions
 - Type of target component: For Data modules "direct code replace" is the only choice
