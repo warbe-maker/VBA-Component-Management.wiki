@@ -9,6 +9,8 @@ CompManServiced               CompMan's default "serviced" folder. Only Workbook
 |   +---CompMan.cfg           Initialized with the self-setup defaults. Subsequently maintained through CompMan's 
 |   |                         configuration Worksheet. Ensures that the configuration used with any subsequently
 |   |                         downloaded verion of the CompMan.xlsb Workbook in the future
+|   +---WinMerge.ini          File used for the comparison options "ignore case" and "ignore empty lines", 
+|                             both kind of differences do not enforce a code update
 +---Common_Components         The default folder for "Common Components"
         +---CompManClient.bas The "Common Component" hosted by CompMan for being imported into any 
                               Workbook's VB-Project for being serviced by CompMan
