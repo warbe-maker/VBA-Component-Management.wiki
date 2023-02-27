@@ -1,20 +1,15 @@
 ## Approaches 
-- Delete and re-import
-- Direct code replace
+- Delete and re-import: Requires the source Export-File
+- Direct code replace: Requires either the source VBComponent or the source Export-File from where the code lines are extracted
 ## Applicability
-The Applicability depends on the following conditions
+The Applicability of the approaches depend on the following conditions
 - Type of target component: For Data modules code replace is the only choice)
-- Source Workbook open: When not open the Export-File is the required source
-. When only direct code update is possible the code has to be extracted from the Export-File
+- Source Workbook open: When not open an available source Export-File is the only choice, when only direct code update is possible the code has to be extracted from the Export-File
 ## Conclusion
-A unified update service has the following arguments
+A unified update service will have the following arguments
 - Target As VBCmponent
 - Source As Variant: May be the source VBComponent or the Export-File
 ## Sub-Services
-- UpdateByReImport
-- UpdateByCodeReplace
--- Source code from source VBComponent
-
-
-
- Wich approach is applicable depend on the conditions
+- Sub UpdateByReImport(ByVal u_target As VBComponent, ByVal u_source As Variant)
+- Sub UpdateByCodeReplace(ByVal u_target As VBComponent, ByVal u_source As Variant)
+- Function CodeFromExportFile(ByVal c_exp_file As String) As Variant
