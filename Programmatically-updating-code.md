@@ -3,7 +3,7 @@
 - Direct code replace: Requires either the source VBComponent or the source Export-File from where the code lines are extracted
 ## Applicability
 The Applicability of the approaches depend on the following conditions
-- Type of target component: For Data modules code replace is the only choice)
+- Type of target component: For Data modules "direct code replace" is the only choice)
 - Source Workbook open: When not open an available source Export-File is the only choice, when only direct code update is possible the code has to be extracted from the Export-File
 ## Conclusion
 A unified update service will have the following arguments
