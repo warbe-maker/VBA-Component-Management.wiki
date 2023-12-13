@@ -1,4 +1,4 @@
 ## The need
 The _Component Management_ is implemented an Excel-VB-Project (CompMan.xlsb) which can be configured as Add-In, which releases it from the need of being opened to provide its services. Once _CompMan_ had been setup/configured as Add-In any modification/maintenance of the code base was followed by the requirement of renewing the Add-In instance of it - which of course was active. After many unsuccessful trials it turned out being possible by the execution of the following steps:
-1. U configure the Addin-Status of the Add-In
+1. Un-configure the Addin-Status of the Add-In through its `Addin` property
 2. Make sure that none of open Workbooks reference the Add-In. This is not a _CompMan_ issue since referencing the Add-In is not required for any of its services but may be an issue for other ...
