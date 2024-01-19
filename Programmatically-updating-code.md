@@ -1,9 +1,9 @@
+## The issue
+_Common Components_ used or hosted in a VB-Project are updated when the public version (represented by the corresponding _Export-File_ in the _Common-Components_ folder) is more up-to-date. I.e. the code differs and the last-modified-date-time is ***greater*** than this info for the used/hosted _Common Component_ maintained in the _CompMan.dat_ file in the parent folder of the serviced Workbook.
 ## Approaches 
-- Delete and re-import: Requires the source Export-File
-- Direct code replace: The only choice for Data-Modules, requires either the source VBComponent or the source Export-File from where the code lines are extracted
-## Applicability
-The Applicability of the approaches depend on the following conditions
-- Type of target component: For Data modules "direct code replace" is the only choice
-- Source Workbook open: When not open an available source Export-File is the only choice, when only direct code update is possible the code has to be extracted from the Export-File
+### Delete and re-import
+This is the method for _Common Components_ of the type _Standard Module_, _Class Module_, and _UserForm_. Imported is the Export-File in the Common-Components_ folder
+### Direct code replace
+This is the method used for Data-Modules along with the _Synchronization Service_ (a Data-Module will never be a _Common Component_). The method extracts the code from the _Export-File_ of the source module or directly from the _CodeModule_.
 ## Conclusion
-Programmatically updating the code of any VB-Project component is possible (though partially quite tricky) as long as the performed code is not trying to save the Workbook at any point in time. An _UpdateByReImport_ and a _UpdateByCodeReplace_ service support the specific technical requirements.
+Programmatically updating the code of any VB-Project component is possible and runs stable - as long as the executed code is not trying to save the Workbook at any point in time.
