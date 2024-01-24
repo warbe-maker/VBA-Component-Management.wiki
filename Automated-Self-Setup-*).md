@@ -15,3 +15,4 @@ CompManServiced               CompMan's default "serviced" folder. Only Workbook
         +---CompManClient.bas The "Common Component" hosted by CompMan for being imported into any 
                               Workbook's VB-Project for being serviced by CompMan
 ```
+*) As an alternative to the download and self-setup of CompMan the whole repo may be _forked_ - which will enable contributing in the development, at least for experienced GitHub users or ambitious uers. 
